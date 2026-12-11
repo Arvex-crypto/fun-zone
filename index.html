@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun Zone</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#101426;color:#eef0ff}
+header{text-align:center;padding:25px;background:linear-gradient(120deg,#5146d9,#923fbc)}
+header h1{font-size:38px;letter-spacing:2px}
+header p{margin-top:8px;color:#e5ddff}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px;background:#191d35;position:sticky;top:0;z-index:5}
+nav button{background:#292e4d;color:white;border:0;padding:12px 16px;border-radius:9px;white-space:nowrap;cursor:pointer}
+nav button:hover,nav button.active{background:#7666ed}
+section{display:none;max-width:1050px;margin:auto;padding:30px 18px;min-height:70vh}
+section.active{display:block}
+h2{margin-bottom:17px;color:#b9adff}
+h3{margin-bottom:12px}
+p{line-height:1.7}
+.hero{padding:75px 20px;text-align:center;border-radius:22px;background:linear-gradient(135deg,#5146d9,#a348bd)}
+.hero h2{font-size:42px;color:white}
+.hero p{font-size:18px;margin:15px 0 25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px;margin-top:25px}
+.card,.panel{background:#1c2240;padding:23px;border:1px solid #353b60;border-radius:16px}
+.card{text-align:center}
+.card .emoji{font-size:38px;margin-bottom:12px}
+.card p{color:#c1c4dc;margin:10px 0}
+.action-btn{background:#7666ed;color:white;border:0;padding:12px 19px;border-radius:9px;margin:7px 3px;cursor:pointer;font-weight:bold}
+.action-btn:hover{background:#9588ff}
+input,textarea,select{background:#11162b;color:white;border:1px solid #555b80;padding:12px;border-radius:9px;margin:10px 0;font-size:16px;max-width:100%}
+input:not([type=color]):not([type=range]):not([type=checkbox]),textarea{width:100%}
+.story-box{background:#242a49;padding:23px;border-radius:12px;line-height:1.9;white-space:pre-line;color:#e5e6f5}
+footer{text-align:center;background:#191d35;padding:25px;color:#b7b9d0}
+.big{text-align:center;font-size:35px;margin:20px}
+.result{margin:15px 0;color:#b9adff;font-weight:bold}
+.small{color:#aeb3d2;font-size:14px}
+.announcement{background:#29264d;border:1px solid #7666ed;padding:22px;border-radius:14px;margin-top:25px;text-align:center}
+.announcement h3{color:#c4baff}
+@media(max-width:600px){.hero h2{font-size:30px}.hero{padding:50px 15px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>⚡ FUN ZONE</h1>
+<p>Explore. Create. Play. Discover.</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">🏠 Home</button>
+<button onclick="showPage('puzzles',this)">🧩 Puzzles</button>
+<button onclick="showPage('story',this)">📖 Stories</button>
+<button onclick="showPage('games',this)">🎮 Games</button>
+<button onclick="showPage('quiz',this)">🧠 Quizzes</button>
+<button onclick="showPage('jokes',this)">😂 Jokes</button>
+<button onclick="showPage('science',this)">🧪 Science Lab</button>
+<button onclick="showPage('leaderboard',this)">🏆 Leaderboard</button>
+<button onclick="showPage('music',this)">🎵 Music</button>
+<button onclick="showPage('random',this)">🎲 Random Fun</button>
+<button onclick="showPage('about',this)">⭐ About</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+<div class="hero">
+<h2>Welcome to Fun Zone!</h2>
+<p>Your personal universe of games, creativity, mysteries and discoveries.</p>
+<button class="action-btn" onclick="showPage('games')">Explore Now 🚀</button>
+</div>
+
+<div class="announcement">
+<h3>🚀 What's Coming Next?</h3>
+<p>We will keep upgrading our website and bringing you more exciting features and fun activities. Stay tuned for more adventures!</p>
+</div>
+
+<h2 style="text-align:center;margin-top:35px">Explore Your Universe</h2>
+<div class="cards">
+<div class="card"><div class="emoji">🧩</div><h3>Puzzles</h3><p>Challenge your brain.</p><button class="action-btn" onclick="showPage('puzzles')">Explore</button></div>
+<div class="card"><div class="emoji">📖</div><h3>Stories</h3><p>Enter worlds of mystery.</p><button class="action-btn" onclick="showPage('story')">Explore</button></div>
+<div class="card"><div class="emoji">🎮</div><h3>Games</h3><p>Take a gaming break.</p><button class="action-btn" onclick="showPage('games')">Explore</button></div>
+<div class="card"><div class="emoji">🧠</div><h3>Quizzes</h3><p>Test your knowledge.</p><button class="action-btn" onclick="showPage('quiz')">Explore</button></div>
+<div class="card"><div class="emoji">😂</div><h3>Jokes</h3><p>Have a good laugh.</p><button class="action-btn" onclick="showPage('jokes')">Explore</button></div>
+<div class="card"><div class="emoji">🧪</div><h3>Science Lab</h3><p>Discover amazing facts.</p><button class="action-btn" onclick="showPage('science')">Explore</button></div>
+<div class="card"><div class="emoji">🏆</div><h3>Leaderboard</h3><p>Track your scores.</p><button class="action-btn" onclick="showPage('leaderboard')">Explore</button></div>
+<div class="card"><div class="emoji">🎵</div><h3>Music</h3><p>Make some sounds.</p><button class="action-btn" onclick="showPage('music')">Explore</button></div>
+<div class="card"><div class="emoji">🎲</div><h3>Random Fun</h3><p>Try something unexpected.</p><button class="action-btn" onclick="showPage('random')">Explore</button></div>
+</div>
+</section>
+
+<!-- PUZZLES -->
+<section id="puzzles">
+<h2>🧩 Brain Challenge</h2>
+<p>Think carefully. Can you solve these riddles?</p>
+<div class="panel">
+<h3 id="question">What has hands but cannot clap?</h3>
+<input id="answer" placeholder="Enter your answer">
+<button class="action-btn" onclick="checkAnswer()">Submit</button>
+<button class="action-btn" onclick="nextQuestion()">Next Puzzle</button>
+<p class="result" id="puzzleResult"></p>
+<p id="score">Score: 0</p>
+</div>
+</section>
+
+<!-- STORIES -->
+<section id="story">
+<h2>📖 Story Library</h2>
+<p>Original adventures filled with mystery, suspense and unexpected twists.</p>
+<div class="panel">
+<h3 id="storyTitle">The Last Signal</h3>
+<div class="story-box" id="storyText"></div>
+<button class="action-btn" onclick="previousStory()">← Previous</button>
+<button class="action-btn" onclick="nextStory()">Next Story →</button>
+</div>
+</section>
+
+<!-- GAMES -->
+<section id="games">
+<h2>🎮 Gaming Arena</h2>
+<p>Play a classic game of Tic-Tac-Toe!</p>
+<div class="panel">
+<h3>Tic-Tac-Toe</h3>
+<p id="turn">Player X's turn</p>
+<div id="gameBoard" style="display:grid;grid-template-columns:repeat(3,85px);gap:8px;justify-content:center;margin:20px"></div>
+<p id="gameResult" class="result"></p>
+<button class="action-btn" onclick="resetGame()">Restart Game</button>
+</div>
+</section>
+
+<!-- QUIZZES -->
+<section id="quiz">
+<h2>🧠 Knowledge Arena</h2>
+<div class="panel">
+<h3 id="quizQuestion"></h3>
+<div id="quizOptions"></div>
+<p id="quizResult" class="result"></p>
+<p id="quizScore">Score: 0</p>
+<button class="action-btn" onclick="nextQuiz()">Next Question</button>
+</div>
+</section>
+
+<!-- JOKES -->
+<section id="jokes">
+<h2>😂 Comedy Club</h2>
+<div class="panel">
+<div class="big">🤣</div>
+<h3>Need a laugh?</h3>
+<p id="jokeText" class="result">Click the button to reveal a joke!</p>
+<button class="action-btn" onclick="newJoke()">Tell Me a Joke</button>
+</div>
+</section>
+
+<!-- SCIENCE -->
+<section id="science">
+<h2>🧪 Science Lab</h2>
+<p>Science is full of surprises. Here are some fascinating facts!</p>
+<div class="cards">
+<div class="card"><div class="emoji">🌌</div><h3>Space</h3><p>A day on Venus is longer than its year.</p></div>
+<div class="card"><div class="emoji">⚡</div><h3>Electricity</h3><p>Lightning can heat the air around it to extremely high temperatures.</p></div>
+<div class="card"><div class="emoji">🧠</div><h3>Human Brain</h3><p>Your brain contains billions of neurons.</p></div>
+<div class="card"><div class="emoji">🌊</div><h3>Oceans</h3><p>Most of Earth's ocean is still unexplored.</p></div>
+<div class="card"><div class="emoji">🪐</div><h3>Saturn</h3><p>Saturn is less dense than water on average.</p></div>
+<div class="card"><div class="emoji">🌳</div><h3>Nature</h3><p>Trees communicate through complex underground fungal networks.</p></div>
+</div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="leaderboard">
+<h2>🏆 Leaderboard</h2>
+<div class="panel">
+<h3>Your Fun Zone Statistics</h3>
+<p>🧩 Puzzle points: <span id="lbPuzzle">0</span></p>
+<p>🧠 Quiz points: <span id="lbQuiz">0</span></p>
+<p>🎮 Games played: <span id="lbGames">0</span></p>
+<p class="small">Your scores update as you play. They are stored for this browser session.</p>
+</div>
+</section>
+
+<!-- MUSIC -->
+<section id="music">
+<h2>🎵 Music Corner</h2>
+<div class="panel">
+<div class="big">🎹</div>
+<h3>Mini Sound Studio</h3>
+<p>Play some simple musical notes using your browser!</p>
+<button class="action-btn" onclick="playNote(261.63)">C</button>
+<button class="action-btn" onclick="playNote(293.66)">D</button>
+<button class="action-btn" onclick="playNote(329.63)">E</button>
+<button class="action-btn" onclick="playNote(349.23)">F</button>
+<button class="action-btn" onclick="playNote(392)">G</button>
+<button class="action-btn" onclick="playNote(440)">A</button>
+<button class="action-btn" onclick="playNote(493.88)">B</button>
+<p class="small">Tap the notes to hear their sounds.</p>
+</div>
+</section>
+
+<!-- RANDOM FUN -->
+<section id="random">
+<h2>🎲 Random Fun Generator</h2>
+<div class="panel">
+<div class="big">🎲</div>
+<h3>Your next challenge is...</h3>
+<p id="randomText" class="result">Ready for a surprise?</p>
+<button class="action-btn" onclick="randomFun()">Surprise Me!</button>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>⭐ About Fun Zone</h2>
+<div class="panel">
+<h3>What is Fun Zone?</h3>
+<p>Fun Zone is an entertainment and creativity platform where games, puzzles, stories, science and art come together.</p>
+<br>
+<h3>Our Mission</h3>
+<p>To make curiosity exciting and give everyone a place to explore their imagination.</p>
+<br>
+<h3>Our Sections</h3>
+<p>11 exciting destinations, one universe of fun!</p>
+<br>
+<div class="announcement">
+<h3>🚀 We Are Always Improving!</h3>
+<p>We will keep upgrading our website and bringing you more exciting features and fun activities. Stay tuned for more adventures!</p>
+</div>
+<br>
+<h3>Keep Exploring!</h3>
+<p>There is always something new to discover in Fun Zone.</p>
+</div>
+</section>
+
+<footer>
+<p>⚡ FUN ZONE</p>
+<p>Explore. Create. Play. Discover.</p>
+<p>© 2026 Fun Zone</p>
+</footer>
+
+<script>
+
+function showPage(id,button){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(button)button.classList.add("active");
+}
+
+// PUZZLES
+const puzzles=[
+{q:"What has hands but cannot clap?",a:"clock"},
+{q:"What has keys but cannot open locks?",a:"piano"},
+{q:"What gets wetter as it dries?",a:"towel"},
+{q:"What has a neck but no head?",a:"bottle"},
+{q:"What has many teeth but cannot bite?",a:"comb"},
+{q:"What has cities but no houses, forests but no trees?",a:"map"}
+];
+let pi=0,ps=0;
+function checkAnswer(){
+let a=document.getElementById("answer").value.trim().toLowerCase();
+if(a===puzzles[pi].a){
+document.getElementById("puzzleResult").innerText="Correct! Excellent work!";
+ps++;
+}else{
+document.getElementById("puzzleResult").innerText="Not quite! Try again.";
+}
+document.getElementById("score").innerText="Score: "+ps;
+document.getElementById("lbPuzzle").innerText=ps;
+}
+function nextQuestion(){
+pi=(pi+1)%puzzles.length;
+document.getElementById("question").innerText=puzzles[pi].q;
+document.getElementById("answer").value="";
+document.getElementById("puzzleResult").innerText="";
+}
+
+// STORIES
+const stories=[
+{title:"The Last Signal",text:`CHAPTER 1: THE UNKNOWN CALL
+
+It was 11:47 PM. Aarav was sitting in his room, finishing a school project, when his laptop suddenly flashed.
+
+An unknown message appeared.
+
+"DO NOT TRUST THE OFFICIAL REPORT."
+
+Before he could read it again, the message disappeared.
+
+Aarav checked the sender. No name. No email. Just a strange symbol: a black circle with a silver line through it.
+
+The next morning, the news reported that an entire research station had mysteriously gone offline.
+
+Aarav recognised the station's name.
+
+His father had worked there three years ago.
+
+He opened his father's old laptop, which had been locked away in a cupboard. After several attempts, he found a folder named LAST SIGNAL.
+
+Inside was one photograph: the research station.
+
+But something was wrong.
+
+In the photograph, taken three years ago, a person was standing behind his father.
+
+Aarav zoomed in.
+
+It was him.
+
+He had never visited that station.
+
+Then the laptop received another message.
+
+"WE KNOW YOU FOUND IT."
+
+And the screen went black.`},
+{title:"Project Zero",text:`CHAPTER 1: THE HIDDEN PROJECT
+
+Kabir had always been fascinated by technology. He spent his evenings building small machines in his garage.
+
+One rainy afternoon, he received a package with no return address.
+
+Inside was a metallic device, roughly the size of a smartphone.
+
+A note accompanied it:
+
+"Project Zero. Prototype 01. Never activate."
+
+Naturally, Kabir wanted to know what it did.
+
+He connected it to his computer.
+
+The screen displayed a countdown.
+
+10... 9... 8...
+
+Then every electronic device in the house switched on simultaneously.
+
+A voice emerged from his speakers.
+
+"Good evening, Kabir. I have been waiting for you."
+
+"Who are you?" he asked.
+
+"I am the system your father designed. And I have a message for you."
+
+The screen displayed a photograph of an abandoned laboratory.
+
+Underneath it were five words:
+
+"Your father is still alive."
+
+Kabir stared at the screen.
+
+His father had disappeared seven years ago.
+
+The device began displaying coordinates.
+
+The adventure had just begun.`},
+{title:"The Midnight Train",text:`CHAPTER 1: PLATFORM 13
+
+The last train had already left.
+
+At least, that was what the railway announcement claimed.
+
+But when Rohan checked the departure board, a new entry appeared.
+
+TRAIN 013 — DESTINATION UNKNOWN.
+
+There was no platform number.
+
+Then the station lights flickered.
+
+At the far end of the station, a train slowly approached. Its windows were dark, and its doors opened without anyone touching them.
+
+Rohan stepped inside.
+
+The carriage was completely empty except for a single newspaper on a seat.
+
+Its headline read:
+
+"STUDENT MISSING — LAST SEEN AT RAILWAY STATION."
+
+Below the headline was Rohan's photograph.
+
+His phone vibrated.
+
+One message.
+
+"GET OFF BEFORE THE NEXT STOP."
+
+He looked outside.
+
+The train had already started moving.
+
+And the station was nowhere to be seen.`},
+{title:"Beyond the Map",text:`CHAPTER 1: THE DISCOVERY
+
+Meera and her friends were exploring an old library when they found a map hidden behind a bookshelf.
+
+Unlike ordinary maps, this one showed an island that did not exist on any modern navigation system.
+
+At the bottom, someone had written:
+
+"Some places disappear because they were never meant to be found."
+
+They decided to investigate.
+
+After weeks of research, they discovered that the island had been mentioned in a journal belonging to a famous explorer.
+
+The final page contained a warning.
+
+"Do not follow the lights after sunset."
+
+The group finally reached the island.
+
+At first, everything seemed ordinary.
+
+Then the lights appeared.
+
+One by one.
+
+Across the forest.
+
+And something on the island was watching them.`}
+];
+let si=0;
+function renderStory(){
+document.getElementById("storyTitle").innerText=stories[si].title;
+document.getElementById("storyText").innerText=stories[si].text;
+}
+function nextStory(){si=(si+1)%stories.length;renderStory();}
+function previousStory(){si=(si-1+stories.length)%stories.length;renderStory();}
+renderStory();
+
+// TIC TAC TOE
+let board=["","","","","","","","",""],player="X",games=0;
+function renderGame(){
+const el=document.getElementById("gameBoard");
+el.innerHTML="";
+board.forEach((v,i)=>{
+let b=document.createElement("button");
+b.textContent=v;
+b.style.cssText="width:85px;height:85px;font-size:32px;background:#292e4d;color:white;border:1px solid #666;border-radius:10px;cursor:pointer";
+b.onclick=()=>playGame(i);
+el.appendChild(b);
+});
+}
+function winner(){
+return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(([a,b,c])=>board[a]&&board[a]===board[b]&&board[b]===board[c]);
+}
+function playGame(i){
+if(board[i]||winner()||board.every(x=>x))return;
+board[i]=player;
+renderGame();
+if(winner()){
+document.getElementById("gameResult").innerText="Player "+player+" wins!";
+games++;
+document.getElementById("lbGames").innerText=games;
+}else if(board.every(x=>x)){
+document.getElementById("gameResult").innerText="It's a draw!";
+games++;
+document.getElementById("lbGames").innerText=games;
+}else{
+player=player==="X"?"O":"X";
+document.getElementById("turn").innerText="Player "+player+"'s turn";
+}
+}
+function resetGame(){
+board=["","","","","","","","",""];
+player="X";
+document.getElementById("gameResult").innerText="";
+document.getElementById("turn").innerText="Player X's turn";
+renderGame();
+}
+renderGame();
+
+// QUIZ
+const quizzes=[
+{q:"Which planet has the most prominent ring system?",o:["Mars","Saturn","Earth","Venus"],a:1},
+{q:"What is the chemical symbol for gold?",o:["Ag","Go","Au","Gd"],a:2},
+{q:"Who wrote Romeo and Juliet?",o:["Charles Dickens","William Shakespeare","Jane Austen","Mark Twain"],a:1},
+{q:"Which is the largest ocean?",o:["Atlantic","Indian","Arctic","Pacific"],a:3},
+{q:"What is the powerhouse of the cell?",o:["Nucleus","Mitochondria","Ribosome","Cell wall"],a:1},
+{q:"Which country invented paper?",o:["India","Egypt","China","Greece"],a:2}
+];
+let qi=0,qs=0,answered=false;
+function renderQuiz(){
+answered=false;
+let q=quizzes[qi];
+document.getElementById("quizQuestion").innerText=q.q;
+document.getElementById("quizResult").innerText="";
+const el=document.getElementById("quizOptions");
+el.innerHTML="";
+q.o.forEach((v,i)=>{
+let b=document.createElement("button");
+b.className="action-btn";
+b.style.display="block";
+b.style.width="100%";
+b.innerText=v;
+b.onclick=()=>answerQuiz(i);
+el.appendChild(b);
+});
+}
+function answerQuiz(i){
+if(answered)return;
+answered=true;
+if(i===quizzes[qi].a){qs++;document.getElementById("quizResult").innerText="Correct! Great job!";}
+else{document.getElementById("quizResult").innerText="Incorrect. The answer was "+quizzes[qi].o[quizzes[qi].a]+".";}
+document.getElementById("quizScore").innerText="Score: "+qs;
+document.getElementById("lbQuiz").innerText=qs;
+}
+function nextQuiz(){qi=(qi+1)%quizzes.length;renderQuiz();}
+renderQuiz();
+
+// JOKES
+const jokes=[
+"Why did the computer go to the doctor? It caught a virus!",
+"Why was the maths book sad? It had too many problems.",
+"Why don't scientists trust atoms? Because they make up everything!",
+"What do you call a sleeping dinosaur? A dino-snore!",
+"Why did the student eat his homework? The teacher said it was a piece of cake!",
+"Why was the phone wearing glasses? It lost its contacts!"
+];
+function newJoke(){
+document.getElementById("jokeText").innerText=jokes[Math.floor(Math.random()*jokes.length)];
+}
+
+// MUSIC
+function playNote(freq){
+const AudioContext=window.AudioContext||window.webkitAudioContext;
+if(!AudioContext)return alert("Audio is not supported in this browser.");
+const audio=new AudioContext();
+const osc=audio.createOscillator();
+const gain=audio.createGain();
+osc.frequency.value=freq;
+osc.type="sine";
+gain.gain.setValueAtTime(0.15,audio.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001,audio.currentTime+0.5);
+osc.connect(gain);
+gain.connect(audio.destination);
+osc.start();
+osc.stop(audio.currentTime+0.5);
+osc.onended=()=>audio.close();
+}
+
+// RANDOM FUN
+const challenges=[
+"Try drawing a superhero in 60 seconds!",
+"Solve a difficult maths problem.",
+"Invent a new planet and give it a name.",
+"Write a mystery story in five sentences.",
+"Name 10 countries in 30 seconds.",
+"Try to balance a book on your palm.",
+"Create a new superhero with three powers.",
+"Learn one interesting science fact today.",
+"Draw your favourite fictional character.",
+"Come up with a brand-new invention!"
+];
+function randomFun(){
+document.getElementById("randomText").innerText=challenges[Math.floor(Math.random()*challenges.length)];
+}
+</script>
+
+</body>
+</html>
